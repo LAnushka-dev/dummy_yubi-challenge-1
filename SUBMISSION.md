@@ -13,6 +13,7 @@ Price fixed-income instruments deterministically at high throughput from term sh
 
 ## 3. UI
 Cross-platform CLI (`python run.py`, `docker run`, `make run`, or `yubi-bonds run`) prints pricing tables, parity verification, benchmarks, and demand elasticity, writing CSV/JSON to `out/`. An interactive Streamlit dashboard (`streamlit_app.py`) provides live term-sheet pricing, cash-flow schedules, price-yield/elasticity charts, and on-demand parity benchmarking.
+Live app: https://yubi-challenge-1-nzccg3ca4otpwsyqblmjxj.streamlit.app/
 Screenshots of the dashboard:
 <img width="1533" height="826" alt="Screenshot 2026-12-06 121104" src="https://github.com/user-attachments/assets/f4f38db5-eb75-4128-aab0-93f7de6f8688" />
 <img width="1535" height="832" alt="Screenshot 2026-12-06 121139" src="https://github.com/user-attachments/assets/526251bd-c121-49d1-b9e1-f5ed25f77a13" />
