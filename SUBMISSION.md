@@ -1,6 +1,6 @@
 # Problem 1 – High-Precision Bond Pricing Engine
-**Candidate Name:** Anushka [Full Name] | **Institution & Roll:** VIT Bhopal University | [Roll Number]
-**GitHub:** [URL] | **Target Commit:** [SHA]
+**Candidate Name:** Anushka Sandip Londhe | **Institution & Roll:** Vellore Institute Of Technology | 23BAI10445
+**GitHub:** https://github.com/LAnushka-dev/yubi-challenge-1  | **Target Commit:** [SHA]
 
 ## 1. Problem Definition
 Price fixed-income instruments deterministically at high throughput from term sheets (coupon, frequency, day count, business-day rules, EOM, stubs, step-ups, amortisation) and market data (quoted yield or zero curve). Outputs: clean/dirty price, accrued interest, yield-from-price solver, risk metrics (duration, convexity, DV01), and price elasticity of demand.
@@ -14,6 +14,9 @@ Price fixed-income instruments deterministically at high throughput from term sh
 
 ## 3. User Interface
 Cross-platform CLI (`python run.py`, `docker run`, `make run`, or `yubi-bonds run`) prints pricing tables, parity verification, benchmarks, and demand elasticity, writing CSV/JSON to `out/`. An interactive Streamlit dashboard (`streamlit_app.py`) provides live term-sheet pricing, cash-flow schedules, price-yield/elasticity charts, and on-demand parity benchmarking.
+<img width="1535" height="832" alt="image" src="https://github.com/user-attachments/assets/ba816f28-6a73-4c07-895f-8376bf42647c" />
+<img width="1533" height="826" alt="image" src="https://github.com/user-attachments/assets/923ab212-f805-478b-b1ca-e986da82c94b" />
+<img width="1532" height="820" alt="image" src="https://github.com/user-attachments/assets/3a0a3dec-04f5-4930-ae1d-e4d3691a6d4d" />
 
 ## 4. System Architecture & Technical Approach
 Street-convention yield: `dirty = sum CF_j * (1 + y/f)^-(d0 + j)`, `d0 = ACT(settle, next_coupon) / ACT(ref_start, next_coupon)`; `clean = dirty - accrued` (bond day count). Curve pricing uses ACT/365 to adjusted pay dates with annually compounded zeros, linear interpolation, and flat extrapolation.
