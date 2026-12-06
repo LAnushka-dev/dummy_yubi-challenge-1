@@ -1,0 +1,22 @@
+[
+  {"isin": "SAMPLE-01-QTR-BULLET", "issue_date": "2023-03-15", "maturity_date": "2029-03-15",
+   "coupon_rate": "0.0925", "frequency": 4, "day_count": "ACT/365F", "calendar": "INDIA_FIXED",
+   "settlement_date": "2025-06-10", "ytm": "0.0980"},
+  {"isin": "SAMPLE-02-GSEC-30360", "issue_date": "2022-08-15", "maturity_date": "2032-08-15",
+   "coupon_rate": "0.0710", "frequency": 2, "day_count": "30/360", "calendar": "INDIA_FIXED",
+   "settlement_date": "2025-02-14", "ytm": "0.0690"},
+  {"isin": "SAMPLE-03-ZERO", "issue_date": "2024-01-10", "maturity_date": "2027-01-10",
+   "coupon_rate": "0", "frequency": 1, "day_count": "ACT/365F",
+   "settlement_date": "2025-03-03", "ytm": "0.0850"},
+  {"isin": "SAMPLE-04-AMORT-MONTHLY", "issue_date": "2024-05-31", "maturity_date": "2027-05-31",
+   "coupon_rate": "0.1150", "frequency": 12, "day_count": "30E/360", "eom": true,
+   "amortization": [["2025-05-31", "0.25"], ["2026-05-31", "0.25"]],
+   "settlement_date": "2025-09-12", "ytm": "0.1200"},
+  {"isin": "SAMPLE-05-STEPUP-STUB", "issue_date": "2024-02-20", "maturity_date": "2028-11-15",
+   "coupon_rate": "0.0900", "frequency": 2, "day_count": "ACT/ACT ICMA",
+   "step_ups": [["2026-05-15", "0.0975"]],
+   "settlement_date": "2025-04-01", "ytm": "0.1010"},
+  {"isin": "SAMPLE-06-ACTACT-ISDA", "issue_date": "2021-12-31", "maturity_date": "2030-12-31",
+   "coupon_rate": "0.0800", "frequency": 2, "day_count": "ACT/ACT ISDA", "bdc": "PRECEDING", "eom": true,
+   "settlement_date": "2025-07-31", "ytm": "0.0775"}
+]
