@@ -23,7 +23,7 @@ make local              # same pipeline without Docker
 Outputs go to `out/` (`sample_results.csv`, `benchmark.json`). You can also install the package locally (`pip install -e .`) and invoke `yubi-bonds run`.
 
 ## Live Streamlit Deployment
-- **Live App:** `[PASTE_YOUR_STREAMLIT_APP_URL_HERE]` *(deploy from GitHub on [share.streamlit.io](https://share.streamlit.io) targeting `streamlit_app.py`; dependencies are pinned in `requirements.txt`)*
+- **Live App:** `https://yubi-challenge-1-nzccg3ca4otpwsyqblmjxj.streamlit.app/` *(deploy from GitHub on [share.streamlit.io](https://share.streamlit.io) targeting `streamlit_app.py`; dependencies are pinned in `requirements.txt`)*
 
 ## Execution flow
 ```
