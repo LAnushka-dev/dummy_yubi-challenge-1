@@ -25,6 +25,11 @@ Outputs go to `out/` (`sample_results.csv`, `benchmark.json`). You can also inst
 ## Live Streamlit Deployment
 - **Live App:** `https://yubi-challenge-1-nzccg3ca4otpwsyqblmjxj.streamlit.app/` *(deploy from GitHub on [share.streamlit.io](https://share.streamlit.io) targeting `streamlit_app.py`; dependencies are pinned in `requirements.txt`)*
 
+## Live User Interface Screen Shots
+<img width="1533" height="826" alt="Screenshot 2026-12-06 121104" src="https://github.com/user-attachments/assets/f4f38db5-eb75-4128-aab0-93f7de6f8688" />
+<img width="1535" height="832" alt="Screenshot 2026-12-06 121139" src="https://github.com/user-attachments/assets/526251bd-c121-49d1-b9e1-f5ed25f77a13" />
+<img width="1532" height="820" alt="Screenshot 2026-12-06 121208" src="https://github.com/user-attachments/assets/998c4ada-0a93-44e7-8976-eaddd9dcb824" />
+
 ## Execution flow
 ```
 data/sample_bonds.json ──► TermSheet.from_dict (validation)
