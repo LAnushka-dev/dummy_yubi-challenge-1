@@ -1,5 +1,5 @@
 # Problem 1 – High-Precision Bond Pricing Engine
-**Candidate Name:** Anushka Sandip Londhe | **Institution & Roll:** Vellore Institute Of Technology | 23BAI10445
+**Candidate Name:** Anushka Sandip Londhe | **Institution & Roll:** Vellore Institute Of Technology | 23BAI10445 |
 **GitHub:** https://github.com/LAnushka-dev/yubi-challenge-1  | **Target Commit:** [SHA]
 
 ## 1. Problem Definition
