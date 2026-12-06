@@ -1,6 +1,6 @@
 # Problem 1 – High-Precision Bond Pricing Engine
 **Candidate Name:** Anushka Sandip Londhe | **Institution & Roll:** Vellore Institute Of Technology | 23BAI10445 |
-**GitHub:** https://github.com/LAnushka-dev/yubi-challenge-1  | **Target Commit:** [SHA]
+ **GitHub:** https://github.com/LAnushka-dev/yubi-challenge-1  | **Target Commit:** [SHA]
 
 ## 1. Problem Definition
 Price fixed-income instruments deterministically at high throughput from term sheets (coupon, frequency, day count, business-day rules, EOM, stubs, step-ups, amortisation) and market data (quoted yield or zero curve). Outputs: clean/dirty price, accrued interest, yield-from-price solver, risk metrics (duration, convexity, DV01), and price elasticity of demand.
