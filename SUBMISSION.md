@@ -1,11 +1,5 @@
 # Problem 1 – High-Precision Bond Pricing Engine
-<<<<<<< HEAD
-**Candidate Name:** Anushka Sandip Londhe | **Institution & Roll:** Vellore Institute Of Technology | 23BAI10445 |
- **GitHub:** https://github.com/LAnushka-dev/yubi-challenge-1  | **Target Commit:** [SHA]
-=======
-**Candidate Name:** Anushka Londhe | **Institution & Roll:** VIT Bhopal University | [Roll Number]
-**GitHub:** https://github.com/LAnushka-dev/yubi-challenge-1 | **Target Commit:** [SHA]
->>>>>>> 137899f (Final submission)
+**Candidate Name:** Anushka Londhe | **Institution & Roll:** VIT | 23BAI10445 |**GitHub:** https://github.com/LAnushka-dev/yubi-challenge-1  | **Target Commit:** [SHA]
 
 ## 1. Problem Definition
 Price fixed-income instruments deterministically at high throughput from term sheets (coupon, frequency, day count, business-day rules, EOM, stubs, step-ups, amortisation) and market data (quoted yield or zero curve). Outputs: clean/dirty price, accrued interest, yield-from-price solver, risk metrics (duration, convexity, DV01), and price elasticity of demand.
@@ -17,11 +11,12 @@ Price fixed-income instruments deterministically at high throughput from term sh
 
 **Trade-offs.** Dual-engine architecture: a 50-digit `Decimal` *reference* oracle plus a vectorised NumPy *fast* engine continuously parity-checked against it. Schedule construction stays shared in Python, so compile dominates end-to-end batch time.
 
-## 3. User Interface
+## 3. UI
 Cross-platform CLI (`python run.py`, `docker run`, `make run`, or `yubi-bonds run`) prints pricing tables, parity verification, benchmarks, and demand elasticity, writing CSV/JSON to `out/`. An interactive Streamlit dashboard (`streamlit_app.py`) provides live term-sheet pricing, cash-flow schedules, price-yield/elasticity charts, and on-demand parity benchmarking.
-<img width="1535" height="832" alt="image" src="https://github.com/user-attachments/assets/ba816f28-6a73-4c07-895f-8376bf42647c" />
-<img width="1533" height="826" alt="image" src="https://github.com/user-attachments/assets/923ab212-f805-478b-b1ca-e986da82c94b" />
-<img width="1532" height="820" alt="image" src="https://github.com/user-attachments/assets/3a0a3dec-04f5-4930-ae1d-e4d3691a6d4d" />
+Screenshots of the dashboard:
+<img width="1533" height="826" alt="Screenshot 2026-12-06 121104" src="https://github.com/user-attachments/assets/f4f38db5-eb75-4128-aab0-93f7de6f8688" />
+<img width="1535" height="832" alt="Screenshot 2026-12-06 121139" src="https://github.com/user-attachments/assets/526251bd-c121-49d1-b9e1-f5ed25f77a13" />
+<img width="1532" height="820" alt="Screenshot 2026-12-06 121208" src="https://github.com/user-attachments/assets/998c4ada-0a93-44e7-8976-eaddd9dcb824" />
 
 ## 4. System Architecture & Technical Approach
 Street-convention yield: `dirty = sum CF_j * (1 + y/f)^-(d0 + j)`, `d0 = ACT(settle, next_coupon) / ACT(ref_start, next_coupon)`; `clean = dirty - accrued` (bond day count). Curve pricing uses ACT/365 to adjusted pay dates with annually compounded zeros, linear interpolation, and flat extrapolation.
@@ -32,7 +27,7 @@ Street-convention yield: `dirty = sum CF_j * (1 + y/f)^-(d0 + j)`, `d0 = ACT(set
 
 ## 5. Invariants, Concurrency & Edge Conditions
 Verified invariants: par bond = 100 on coupon dates; price strictly decreasing in yield; yield-price round-trip `< 1e-15` (ref) / `< 1e-12` (fast); zero-coupon and annuity closed forms; `ref_start == start` for regular periods; `dirty = clean + accrued`; principal sums to face; analytic risk matches finite differences; bit-identical determinism; fast-vs-ref error `< 1e-9`.
-Edge cases: leap days, EOM and 31st-without-EOM, consecutive holidays, short stubs, boundary settlements, yields `-2%..300%`, deep discounts, unreachable/NaN prices, empty batches, bool/non-finite term sheets. Stateless design is thread-safe.
+Edge cases: leap days, EOM and 31st-without-EOM, consecutive holidays, short stubs, boundary settlements, yields `-2%..300%`, deep discounts, unreachable/NaN prices. Stateless design is thread-safe.
 
 ## 6. Empirical Benchmarks
 Environment: 12-CPU AMD64 (Windows 11), Python 3.12.4, NumPy 2.5.4; 50,000 seeded bonds (`seed=20240607`, 990,204 cash flows, all conventions mixed):
@@ -50,7 +45,7 @@ Environment: 12-CPU AMD64 (Windows 11), Python 3.12.4, NumPy 2.5.4; 50,000 seede
 Kernel speed-up is `5,536x`; end-to-end including compile is `~2.2 k bonds/s` on synthetic seeded data.
 
 ## 7. Trade-Off Analysis & Scalability Limits
-Float64 vectorisation trades ~15th-digit precision (`4.21e-16`) for `5,536x` speedup. Shared schedules ensure single-source conventions, cross-checked via independent closed-form and property tests. Unmodelled: call/put options, floating coupons, lunar calendars (pluggable `Calendar`).
+Float64 vectorisation trades ~15th-digit precision (`4.21e-16`) for `5,536x` speedup. Shared schedules ensure single-source conventions, cross-checked via independent closed-form and property tests.Unmodelled: options, floating coupons, lunar calendars.
 At 10x scale (500k bonds), Python schedule compile (~219 s) bottlenecks vs pricing (~0.32 s). Remediation: hash-cached schedules, multiprocess compile pools, or Rust/Cython schedule generation while keeping `Decimal` as a sampled audit oracle.
 
 ## 8. AI Assistance Audit Log
